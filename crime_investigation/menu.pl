@@ -247,6 +247,6 @@ print_full_ranked(Case, [Score-Person|Rest], N) :-
 % OPTION 12: WHY IS X SUSPECTED?
 % ----------------------------------------------------------------------
 ask_why(Case) :-
-    format('Enter suspect name (e.g. alice.): '),
+    format('Enter suspect name (e.g. ashraful.): '),
     read(Person),
     why_suspect(Case, Person).

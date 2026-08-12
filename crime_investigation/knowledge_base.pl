@@ -55,53 +55,53 @@ all_cases([museum_theft, laptop_theft]).
 % ======================================================================
 
 crime(museum_theft, theft).
-victim(museum_theft, john).
+victim(museum_theft, jahid).
 crime_scene(museum_theft, museum).
 crime_time(museum_theft, 21).   % 21:00 (9 PM), used as an hour 0-23
 
-suspect(museum_theft, alice).
-suspect(museum_theft, bob).
-suspect(museum_theft, charlie).
+suspect(museum_theft, ashraful).
+suspect(museum_theft, rakib).
+suspect(museum_theft, kamal).
 
-relationship(alice,   john, employee).
-relationship(bob,     john, friend).
-relationship(charlie, john, rival).
+relationship(ashraful,   jahid, employee).
+relationship(rakib,      jahid, friend).
+relationship(kamal,      jahid, rival).
 
 % --- Movements: person_location(Person, Place, Hour) ---
-person_location(alice,   museum,     20).
-person_location(alice,   museum,     21).
-person_location(bob,     restaurant, 20).
-person_location(bob,     restaurant, 21).
-person_location(charlie, museum,     21).
+person_location(ashraful,   museum,     20).
+person_location(ashraful,   museum,     21).
+person_location(rakib,      restaurant, 20).
+person_location(rakib,      restaurant, 21).
+person_location(kamal,      museum,     21).
 
 % --- Physical / digital / behavioral evidence ---
 % fingerprint(Case, EvidenceId, Person)
-fingerprint(museum_theft, e1, alice).
+fingerprint(museum_theft, e1, ashraful).
 % footprint(Case, EvidenceId, Person)
-footprint(museum_theft, e2, bob).
+footprint(museum_theft, e2, rakib).
 % cctv_seen(Case, EvidenceId, Person, Hour)
-cctv_seen(museum_theft, e3, alice,   21).
-cctv_seen(museum_theft, e3, charlie, 21).
+cctv_seen(museum_theft, e3, ashraful, 21).
+cctv_seen(museum_theft, e3, kamal,    21).
 % weapon_found(Case, EvidenceId, Person)  -- not used in a theft case
 % stolen_object(Case, Object)
 stolen_object(museum_theft, diamond).
 % financial_problem(Case, Person)
-financial_problem(museum_theft, alice).
+financial_problem(museum_theft, ashraful).
 % suspicious_behavior(Case, Person, Description)
-suspicious_behavior(museum_theft, charlie, 'argued with victim one week before theft').
+suspicious_behavior(museum_theft, kamal, 'argued with victim one week before theft').
 
 % --- Motive ---
-motive(museum_theft, alice,   financial).
-motive(museum_theft, charlie, revenge).
+motive(museum_theft, ashraful, financial).
+motive(museum_theft, kamal,    revenge).
 
 % --- Alibi: alibi(Case, Person, ClaimedPlace, ClaimedHour) ---
-alibi(museum_theft, alice, home,       21).
-alibi(museum_theft, bob,   restaurant, 21).
-alibi(museum_theft, charlie, museum,   21).   % Charlie admits presence
+alibi(museum_theft, ashraful, home,       21).
+alibi(museum_theft, rakib,    restaurant, 21).
+alibi(museum_theft, kamal,    museum,     21).   % Kamal admits presence
 
 % --- Witness statements: witness_statement(Case, WitnessId, AboutPerson, Place, Hour) ---
-witness_statement(museum_theft, w1, alice, museum, 21).
-witness_statement(museum_theft, w2, bob,   restaurant, 21).
+witness_statement(museum_theft, w1, ashraful, museum, 21).
+witness_statement(museum_theft, w2, rakib,    restaurant, 21).
 
 % witness_knows_victim(Case, WitnessId)
 witness_knows_victim(museum_theft, w1).

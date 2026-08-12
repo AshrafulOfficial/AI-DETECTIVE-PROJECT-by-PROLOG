@@ -54,16 +54,16 @@ run_tests :-
     format('most_likely_suspect: ~w~n', [Top]),
 
     format('~n============ TEST 11: Contradiction detection ============~n'),
-    ( alibi_contradiction(museum_theft, alice)
-    -> format('alibi_contradiction(museum_theft, alice): TRUE~n')
-    ;  format('alibi_contradiction(museum_theft, alice): FALSE~n') ),
+       ( alibi_contradiction(museum_theft, ashraful)
+       -> format('alibi_contradiction(museum_theft, ashraful): TRUE~n')
+       ;  format('alibi_contradiction(museum_theft, ashraful): FALSE~n') ),
 
     format('~n============ TEST 12: Investigation recommendations ============~n'),
     all_recommendations(museum_theft, Recs),
     format('~w~n', [Recs]),
 
     format('~n============ TEST 13: Why suspect explanation ============~n'),
-    why_suspect(museum_theft, alice),
+       why_suspect(museum_theft, ashraful),
 
     format('~n============ TEST 14: Crime reconstruction ============~n'),
     reconstruct_case(museum_theft),
